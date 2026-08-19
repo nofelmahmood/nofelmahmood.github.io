@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nofel Mahmood · Senior iOS Engineer</title>
+<meta name="description" content="Senior iOS Engineer in Germany. Ten years of shipping iOS apps, now shipping multiplatform features for Commerzbank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F2233;
+    --ink-soft:#3A4A58;
+    --muted:#67757F;
+    --paper:#F6F8F9;
+    --card:#FFFFFF;
+    --line:#DDE4E8;
+    --gold:#C89B3C;
+    --gold-deep:#A87E27;
+    --teal:#18867C;
+    --teal-soft:#E3F1EF;
+    --mono:'JetBrains Mono',monospace;
+    --sans:'IBM Plex Sans',sans-serif;
+    --display:'Archivo',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:17px;
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  /* ---------- top bar ---------- */
+  header.top{
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+  }
+  .top .wrap{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:18px;padding-bottom:18px;flex-wrap:wrap;gap:10px;
+  }
+  .wordmark{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--ink)}
+  .wordmark .tld{color:var(--gold-deep)}
+  nav.links{display:flex;gap:22px;font-family:var(--mono);font-size:13px}
+  nav.links a{color:var(--ink-soft)}
+  nav.links a:hover{color:var(--teal)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:88px 0 56px}
+  .kicker{
+    font-family:var(--mono);font-size:13px;letter-spacing:.14em;
+    color:var(--teal);text-transform:uppercase;margin-bottom:22px;
+  }
+  .kicker .dot{color:var(--gold-deep)}
+  h1{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(42px,7vw,76px);
+    line-height:1.02;letter-spacing:-0.02em;
+    margin-bottom:26px;
+  }
+  h1 .accent{color:var(--gold-deep)}
+  .hero p.lede{
+    max-width:640px;font-size:19px;color:var(--ink-soft);margin-bottom:14px;
+  }
+  .hero p.now{
+    max-width:640px;font-size:16px;color:var(--muted);
+  }
+  .hero p.now b{color:var(--ink);font-weight:600}
+
+  /* ---------- stat strip ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    background:var(--card);margin:48px 0 0;
+  }
+  .stat{
+    padding:22px 18px;border-left:1px solid var(--line);
+  }
+  .stat:first-child{border-left:none}
+  .stat .num{
+    font-family:var(--mono);font-weight:700;font-size:clamp(18px,2.4vw,24px);
+    color:var(--ink);white-space:nowrap;
+  }
+  .stat .num .arrow{color:var(--gold-deep)}
+  .stat .lbl{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0 8px}
+  .sec-head{
+    display:flex;align-items:baseline;gap:14px;margin-bottom:34px;
+  }
+  .sec-head h2{
+    font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-0.01em;
+  }
+  .sec-head .tag{
+    font-family:var(--mono);font-size:12px;color:var(--gold-deep);letter-spacing:.1em;
+  }
+
+  /* ---------- release history (signature) ---------- */
+  .release{
+    position:relative;
+    border-left:2px solid var(--line);
+    margin-left:8px;
+    padding:0 0 44px 34px;
+  }
+  .release:last-child{padding-bottom:8px}
+  .release::before{
+    content:"";position:absolute;left:-7px;top:6px;
+    width:12px;height:12px;border-radius:50%;
+    background:var(--paper);border:3px solid var(--teal);
+  }
+  .release.current::before{background:var(--gold);border-color:var(--gold-deep)}
+  .rel-meta{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;
+  }
+  .ver{
+    font-family:var(--mono);font-size:12.5px;font-weight:700;
+    background:var(--ink);color:#EDD9A3;
+    padding:3px 9px;border-radius:5px;letter-spacing:.04em;
+  }
+  .release.current .ver{background:var(--gold-deep);color:#fff}
+  .rel-meta .when{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .release h3{
+    font-family:var(--display);font-weight:700;font-size:21px;margin-bottom:2px;
+  }
+  .release .role{font-size:14.5px;color:var(--muted);margin-bottom:14px}
+  .release ul{list-style:none;max-width:660px}
+  .release li{
+    padding-left:20px;position:relative;margin-bottom:9px;color:var(--ink-soft);font-size:16px;
+  }
+  .release li::before{
+    content:"+";position:absolute;left:0;top:0;
+    font-family:var(--mono);font-weight:700;color:var(--teal);
+  }
+  .release li b{color:var(--ink);font-weight:600}
+  .stack{
+    font-family:var(--mono);font-size:12.5px;color:var(--muted);
+    margin-top:14px;letter-spacing:.01em;
+  }
+  .stack .k{color:var(--gold-deep);font-weight:700}
+
+  /* ---------- highlight cards ---------- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:28px 26px;
+  }
+  .card.gold{border-top:4px solid var(--gold)}
+  .card.teal{border-top:4px solid var(--teal)}
+  .card h3{font-family:var(--display);font-weight:700;font-size:18px;margin-bottom:10px}
+  .card p{font-size:15.5px;color:var(--ink-soft)}
+  .card p + p{margin-top:10px}
+  .card .src{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:14px}
+  blockquote{
+    font-style:italic;color:var(--ink-soft);font-size:15.5px;
+  }
+
+  /* ---------- spec sheet ---------- */
+  .spec{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  .spec-row{
+    display:grid;grid-template-columns:210px 1fr;
+    border-top:1px solid var(--line);
+  }
+  .spec-row:first-child{border-top:none}
+  .spec-row .k{
+    font-family:var(--mono);font-size:13px;font-weight:700;color:var(--teal);
+    padding:15px 22px;background:#FBFCFD;letter-spacing:.03em;
+  }
+  .spec-row .v{padding:15px 22px;font-size:15.5px;color:var(--ink-soft)}
+
+  /* ---------- footer / contact ---------- */
+  .contact{
+    margin:80px 0 0;background:var(--ink);color:#DCE4EA;
+  }
+  .contact .wrap{padding-top:64px;padding-bottom:64px}
+  .contact h2{
+    font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,40px);
+    color:#fff;margin-bottom:14px;letter-spacing:-0.01em;
+  }
+  .contact h2 .accent{color:var(--gold)}
+  .contact p{max-width:560px;color:#B8C4CD;margin-bottom:28px}
+  .btn{
+    display:inline-block;font-family:var(--mono);font-weight:700;font-size:14px;
+    background:var(--gold);color:#1a1405;padding:13px 26px;border-radius:8px;
+  }
+  .btn:hover{background:#DBAF52;text-decoration:none}
+  .contact .also{
+    margin-top:26px;font-family:var(--mono);font-size:13px;color:#8FA0AC;
+  }
+  .contact .also a{color:#CBD6DE}
+  .colophon{
+    border-top:1px solid #24384B;margin-top:56px;padding-top:22px;
+    font-family:var(--mono);font-size:12px;color:#6E8090;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  @media (max-width:760px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{border-top:1px solid var(--line)}
+    .stat:nth-child(1),.stat:nth-child(2){border-top:none}
+    .stat:nth-child(3){border-left:none}
+    .cards{grid-template-columns:1fr}
+    .spec-row{grid-template-columns:1fr}
+    .spec-row .k{padding-bottom:4px}
+    .spec-row .v{padding-top:4px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="wordmark">nofelmahmood<span class="tld">.dev</span></div>
+    <nav class="links" aria-label="Site">
+      <a href="#releases">Releases</a>
+      <a href="#skills">Spec sheet</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/nofelmahmood" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero" aria-label="Intro">
+      <p class="kicker">Senior iOS Engineer <span class="dot">·</span> Cologne area, Germany</p>
+      <h1>Ten years of shipping iOS.<br>Now shipping <span class="accent">both platforms</span> at once.</h1>
+      <p class="lede">I'm Nofel. I build mobile apps for banks and camera makers, and I care about the unglamorous parts: architecture that holds up, release pipelines that don't hurt, tests that catch things early.</p>
+      <p class="now"><b>Currently:</b> Commerzbank iOS app at Neugelb, where I ship Kotlin/Compose Multiplatform features into both native apps. One is in production, the next one I'm building on my own.</p>
+
+      <div class="stats" role="list" aria-label="Track record">
+        <div class="stat" role="listitem">
+          <div class="num">2.5 <span class="arrow">&#8594;</span> 4.2 &#9733;</div>
+          <div class="lbl">Leica App Store rating over my time on it</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="num">4 mo <span class="arrow">&#8594;</span> 2 wks</div>
+          <div class="lbl">Release cycle after I rebuilt the CI/CD</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="num">24</div>
+          <div class="lbl">Leica releases shipped</div>
+        </div>
+        <div class="stat" role="listitem">
+          <div class="num">2 for 1</div>
+          <div class="lbl">Platforms per CMP feature shipped</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELEASE HISTORY -->
+    <section id="releases" aria-label="Career history">
+      <div class="sec-head">
+        <h2>Release history</h2>
+        <span class="tag">a career, as a changelog</span>
+      </div>
+
+      <article class="release current reveal">
+        <div class="rel-meta"><span class="ver">LATEST</span><span class="when">2026 &#8211; now</span></div>
+        <h3>Multiplatform at Commerzbank</h3>
+        <p class="role">Senior iOS Engineer · Neugelb GmbH, Berlin</p>
+        <ul>
+          <li>Our team moved to <b>Kotlin/Compose Multiplatform</b>: one shared module, included in both native apps.</li>
+          <li>Shipped the <b>Reinvestment feature to production</b> on iOS and Android at the same time. Picked up Kotlin on the job to do it.</li>
+          <li>Now the <b>sole engineer on the next multiplatform feature</b>, building it from scratch, including the native wiring on both sides.</li>
+        </ul>
+        <p class="stack"><span class="k">stack</span> Kotlin · Compose Multiplatform · SwiftUI · Combine</p>
+      </article>
+
+      <article class="release reveal">
+        <div class="rel-meta"><span class="ver">2022&#8211;2026</span><span class="when">same app, earlier chapters</span></div>
+        <h3>Rebuilding Trading &amp; Savings Plans</h3>
+        <p class="role">Senior iOS Engineer · Neugelb GmbH (Commerzbank)</p>
+        <ul>
+          <li>Led the rewrite of the app's busiest module with <b>component-based UI and Clean Architecture</b>. Fewer issues reported since.</li>
+          <li>Co-authored technical docs with the Android and Backend teams to keep the platforms from drifting apart.</li>
+          <li>Wrote an <b>SPM plugin</b> that connects the design team's Figma component library to Jira, so tickets and statuses stay in sync on their own.</li>
+        </ul>
+        <p class="stack"><span class="k">stack</span> SwiftUI · Combine · MVVM-Wireframe · Azure · Firebase · Figma · Jira</p>
+      </article>
+
+      <article class="release reveal">
+        <div class="rel-meta"><span class="ver">2020&#8211;2022</span><span class="when">Cologne</span></div>
+        <h3>The Leica iOS App</h3>
+        <p class="role">iOS Developer · Grandcentrix, a Vodafone Company</p>
+        <ul>
+          <li>Rebuilt the CI/CD pipelines with GitHub Actions. The project went from <b>a release every four months to one every two-week sprint</b>.</li>
+          <li>Shipped 24 releases. The <b>App Store rating went from 2.5 to 4.2 stars</b> over that time.</li>
+          <li>Merged the separate iPad and iPhone apps into <b>one Universal App</b>.</li>
+          <li>Camera connectivity over cable and WiFi, firmware updates via the app, and a steady drop in the bug count.</li>
+          <li>Presented release reviews to the Leica stakeholders myself.</li>
+        </ul>
+        <p class="stack"><span class="k">stack</span> MVVM-C · RxSwift · GitHub Actions · TestFlight · Firebase · Amplitude</p>
+      </article>
+
+      <article class="release reveal">
+        <div class="rel-meta"><span class="ver">2017&#8211;2020</span><span class="when">Berlin, alongside my Masters</span></div>
+        <h3>Client work at Kreait</h3>
+        <p class="role">Software Engineer · part-time, full-time during breaks</p>
+        <ul>
+          <li>A Mite time tracking client for iOS, macOS and watchOS.</li>
+          <li>Companion apps for IoT hardware: sleep tech for Hilding Anders, lawnmowers for Positec.</li>
+          <li>Freelance on the side: the <b>Manchester Orthopaedic Group iPhone app</b> and an Android app with its whole backend on AWS.</li>
+        </ul>
+      </article>
+
+      <article class="release reveal">
+        <div class="rel-meta"><span class="ver">2014&#8211;2016</span><span class="when">Islamabad &amp; Uppsala</span></div>
+        <h3>Open source and Quixel</h3>
+        <p class="role">Freelance iOS Engineer, then Software Engineer at Quixel (now part of Epic Games)</p>
+        <ul>
+          <li>Wrote <b>Seam</b>, an open source CloudKit/CoreData sync framework. It spread further than I expected.</li>
+          <li>At Quixel, ported Quixel Suite to Photoshop's cross-platform extension platform with Node.js, React and Redux.</li>
+        </ul>
+      </article>
+
+      <article class="release reveal">
+        <div class="rel-meta"><span class="ver">v1.0</span><span class="when">2013</span></div>
+        <h3>First release</h3>
+        <p class="role">iOS Engineer Intern · Whizpool, Islamabad</p>
+        <ul>
+          <li>Trained as an iOS engineer on several production client apps, under people who knew what they were doing.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section aria-label="Highlights">
+      <div class="sec-head">
+        <h2>Two things I keep coming back to</h2>
+      </div>
+      <div class="cards">
+        <div class="card gold reveal">
+          <h3>The day Apple noticed</h3>
+          <p>Seam, my open source CloudKit sync framework, grew popular enough that a CloudKit engineer at Apple reached out to me about it.</p>
+          <p>It taught me early that putting real work in public is worth more than any pitch.</p>
+          <p class="src">github.com/nofelmahmood/Seam</p>
+        </div>
+        <div class="card teal reveal">
+          <h3>What a colleague put on paper</h3>
+          <blockquote>&#8220;Without exception, he found excellent solutions to all problems that arose. Mr. Mahmood's performance has received our fullest appreciation.&#8221;</blockquote>
+          <p class="src">Fernando Cardenas, Team Lead iOS Development, grandcentrix · official job reference, 2022</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPEC SHEET -->
+    <section id="skills" aria-label="Skills">
+      <div class="sec-head">
+        <h2>Spec sheet</h2>
+        <span class="tag">what I work with</span>
+      </div>
+      <div class="spec reveal">
+        <div class="spec-row"><div class="k">languages</div><div class="v">Swift, Objective-C, Kotlin (working proficiency), JavaScript</div></div>
+        <div class="spec-row"><div class="k">apple</div><div class="v">SwiftUI, UIKit, Combine, Swift Concurrency (async/await, actors), CoreData, AVFoundation, SPM</div></div>
+        <div class="spec-row"><div class="k">multiplatform</div><div class="v">Kotlin Multiplatform, Compose Multiplatform, shared modules wired into native iOS and Android</div></div>
+        <div class="spec-row"><div class="k">architecture</div><div class="v">Clean Architecture, MVVM, MVVM-C, SOLID</div></div>
+        <div class="spec-row"><div class="k">ci/cd &amp; testing</div><div class="v">GitHub Actions, TestFlight, Firebase, XCTest, RxTest, Nimble</div></div>
+        <div class="spec-row"><div class="k">education</div><div class="v">iOS Lead Essentials, Essential Developer Academy (2025) · BSc Computer Science, COMSATS, Silver Medalist</div></div>
+        <div class="spec-row"><div class="k">languages, spoken</div><div class="v">English (fluent), German (conversational), Urdu and Punjabi (native)</div></div>
+        <div class="spec-row"><div class="k">conferences</div><div class="v">WeAreDevelopers 2024&#8211;26, KotlinConf 2026, droidcon 2024&#8211;26, App Builders, AltConf Berlin, Pragma, mDevCamp, SwiftConf</div></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-label="Contact">
+    <div class="wrap">
+      <h2>Building something for <span class="accent">both platforms?</span></h2>
+      <p>I'm most at home where iOS craft meets multiplatform pragmatism: banks, hardware companies, teams that ship often and measure the result.</p>
+      <a class="btn" href="mailto:nofelmehmood@gmail.com">Write me an email</a>
+      <p class="also">also: <a href="https://github.com/nofelmahmood" target="_blank" rel="noopener">github</a> · <a href="https://www.linkedin.com/in/nofel-mahmood/" target="_blank" rel="noopener">linkedin</a> · <a href="https://medium.com/@Nofel" target="_blank" rel="noopener">medium</a></p>
+      <div class="colophon">
+        <span>Nofel Mahmood · Frechen, Germany</span>
+        <span>no cookies, no tracking, just HTML</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function(){
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  })();
+</script>
+
+</body>
+</html>
